@@ -215,15 +215,30 @@ input:-webkit-autofill:focus {
 
 @keyframes brainFloat {
   0%, 100% {
-    transform: translateY(0px) scale(1);
+    transform: perspective(900px) translateY(0px) rotateX(0deg) rotateY(-2deg) scale(1);
   }
   50% {
-    transform: translateY(-12px) scale(1.018);
+    transform: perspective(900px) translateY(-14px) rotateX(2deg) rotateY(2.5deg) scale(1.022);
+  }
+}
+
+@keyframes shadowPulse {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: scale(0.86);
+    opacity: 0.14;
   }
 }
 
 .animate-brain-float {
-  animation: brainFloat 5.5s ease-in-out infinite;
+  animation: brainFloat 5.2s ease-in-out infinite;
+}
+
+.animate-shadow-pulse {
+  animation: shadowPulse 5.2s ease-in-out infinite;
 }
 
 @keyframes gridDrift {

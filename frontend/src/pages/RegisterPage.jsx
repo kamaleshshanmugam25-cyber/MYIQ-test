@@ -199,7 +199,7 @@ export default function RegisterPage() {
                     required
                     value={form.full_name}
                     onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-                    placeholder="Jane Doe"
+                    placeholder="Enter your full name"
                     className="w-full h-11 pl-10 pr-4 rounded-xl bg-white border border-stone-200 text-sm text-[#111111] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#FF5A1F]/20 focus:border-[#FF5A1F] transition-all duration-150"
                   />
                 </div>
@@ -221,7 +221,7 @@ export default function RegisterPage() {
                     required
                     value={form.email}
                     onChange={(e) => setForm({ ...form, email: e.target.value })}
-                    placeholder="name@example.com"
+                    placeholder="Enter your email address"
                     className="w-full h-11 pl-10 pr-4 rounded-xl bg-white border border-stone-200 text-sm text-[#111111] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#FF5A1F]/20 focus:border-[#FF5A1F] transition-all duration-150"
                   />
                 </div>
@@ -232,7 +232,7 @@ export default function RegisterPage() {
                   htmlFor="reg-phone"
                   className="block text-xs font-semibold text-[#111111] mb-1.5"
                 >
-                  Phone Number
+                  Phone Number <span className="font-normal text-stone-400">(Optional)</span>
                 </label>
                 <div className="relative group">
                   <Phone className="w-4 h-4 text-stone-400 group-focus-within:text-[#FF5A1F] transition-colors absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
@@ -242,7 +242,7 @@ export default function RegisterPage() {
                     autoComplete="tel"
                     value={form.phone_number}
                     onChange={(e) => setForm({ ...form, phone_number: e.target.value })}
-                    placeholder="+1 555 010 9999"
+                    placeholder="Enter phone number"
                     className="w-full h-11 pl-10 pr-4 rounded-xl bg-white border border-stone-200 text-sm text-[#111111] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#FF5A1F]/20 focus:border-[#FF5A1F] transition-all duration-150"
                   />
                 </div>
@@ -266,7 +266,7 @@ export default function RegisterPage() {
                       minLength={8}
                       value={form.password}
                       onChange={(e) => setForm({ ...form, password: e.target.value })}
-                      placeholder="Min 8 chars"
+                      placeholder="Create password"
                       className="w-full h-11 pl-10 pr-9 rounded-xl bg-white border border-stone-200 text-sm text-[#111111] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#FF5A1F]/20 focus:border-[#FF5A1F] transition-all duration-150"
                     />
                     <button
@@ -296,7 +296,7 @@ export default function RegisterPage() {
                       minLength={8}
                       value={form.confirm_password}
                       onChange={(e) => setForm({ ...form, confirm_password: e.target.value })}
-                      placeholder="Repeat"
+                      placeholder="Re-enter password"
                       className="w-full h-11 pl-10 pr-3 rounded-xl bg-white border border-stone-200 text-sm text-[#111111] placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#FF5A1F]/20 focus:border-[#FF5A1F] transition-all duration-150"
                     />
                   </div>

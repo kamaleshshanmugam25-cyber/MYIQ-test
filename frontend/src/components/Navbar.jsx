@@ -56,9 +56,12 @@ export default function Navbar() {
           <Link
             to="/"
             onClick={(e) => handleSectionClick(e, 'home')}
-            className="flex items-center shrink-0 pl-1"
+            className="flex items-center gap-2 shrink-0 pl-1"
           >
             <BrandLogo size="sm" />
+            <span className="md:hidden font-display text-base font-extrabold tracking-tight text-[#111111]">
+              MYIQ
+            </span>
           </Link>
 
           {/* Segmented Pill Nav */}
@@ -132,16 +135,26 @@ export default function Navbar() {
             </Link>
           </div>
 
-          {/* Mobile Toggle */}
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            className="md:hidden p-2 rounded-full text-stone-700 hover:text-[#111111] hover:bg-[#F6F4F0] transition-colors cursor-pointer"
-            aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileOpen}
-          >
-            {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-          </button>
+          {/* Mobile Quick Actions + Toggle */}
+          <div className="md:hidden flex items-center gap-2">
+            <Link
+              to="/test"
+              onClick={() => setMobileOpen(false)}
+              className="inline-flex items-center gap-1 px-3.5 py-1.5 text-xs font-semibold text-white bg-[#FF5A1F] hover:bg-[#111111] rounded-full shadow-2xs transition-colors"
+            >
+              Start Test
+              <ArrowUpRight className="w-3.5 h-3.5" />
+            </Link>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              className="p-2 rounded-full text-stone-700 hover:text-[#111111] hover:bg-[#F6F4F0] transition-colors cursor-pointer"
+              aria-label={mobileOpen ? 'Close menu' : 'Open menu'}
+              aria-expanded={mobileOpen}
+            >
+              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+            </button>
+          </div>
         </div>
       </header>
 

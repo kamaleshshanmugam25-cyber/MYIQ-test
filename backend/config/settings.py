@@ -5,6 +5,7 @@ Django settings for MYIQ platform (`config` project).
 import os
 from datetime import timedelta
 from pathlib import Path
+from urllib.parse import urlparse
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -75,14 +76,31 @@ TEMPLATES = [
 
 WSGI_APPLICATION = 'config.wsgi.application'
 
-# Database configuration (Django built-in SQLite default; PostgreSQL supported via .env)
+# Database configuration (DATABASE_URL Postgres -> DB_ENGINE -> SQLite fallback)
+DATABASE_URL = os.getenv('DATABASE_URL') or os.getenv('POSTGRES_URL')
 DB_ENGINE = os.getenv('DB_ENGINE', 'django.db.backends.sqlite3')
 
-if DB_ENGINE == 'django.db.backends.sqlite3':
+if DATABASE_URL:
+    parsed = urlparse(DATABASE_URL)
+    DATABASES = {
+        'default': {
+            'ENGINE': 'django.db.backends.postgresql',
+            'NAME': parsed.path.lstrip('/'),
+            'USER': parsed.username or '',
+            'PASSWORD': parsed.password or '',
+            'HOST': parsed.hostname or 'localhost',
+            'PORT': str(parsed.port or 5432),
+            'CONN_MAX_AGE': 60,
+            'OPTIONS': {'sslmode': 'require'} if 'sslmode=disable' not in (parsed.query or '') else {},
+        }
+    }
+elif DB_ENGINE == 'django.db.backends.sqlite3':
+    sqlite_name = os.getenv('DB_NAME', 'myiq.sqlite3')
+    sqlite_path = Path('/tmp') / sqlite_name if os.getenv('VERCEL') else BASE_DIR / sqlite_name
     DATABASES = {
         'default': {
             'ENGINE': 'django.db.backends.sqlite3',
-            'NAME': BASE_DIR / os.getenv('DB_NAME', 'myiq.sqlite3'),
+            'NAME': sqlite_path,
         }
     }
 else:

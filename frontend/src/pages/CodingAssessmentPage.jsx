@@ -176,7 +176,7 @@ export default function CodingAssessmentPage() {
                 />
               </div>
 
-              <div className="inline-flex flex-wrap items-center gap-1 bg-white p-1 rounded-full border border-stone-200/90">
+              <div className="inline-flex flex-wrap items-center gap-1 bg-white p-1.5 rounded-2xl sm:rounded-full border border-stone-200/90">
                 {LEVEL_TABS.map((t) => (
                   <button
                     key={t.id}
@@ -208,26 +208,26 @@ export default function CodingAssessmentPage() {
                     key={p.id}
                     type="button"
                     onClick={() => navigate(`/coding/${p.id}`)}
-                    className="w-full text-left px-6 py-4 flex items-center justify-between gap-4 hover:bg-[#FAF9F6] transition-colors cursor-pointer group"
+                    className="w-full text-left px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 hover:bg-[#FAF9F6] transition-colors cursor-pointer group"
                   >
-                    <div className="flex items-center gap-4 min-w-0">
-                      <span className="w-8 text-xs font-mono font-bold text-stone-400 tabular-nums">
+                    <div className="flex items-start sm:items-center gap-3 sm:gap-4 min-w-0">
+                      <span className="w-7 text-xs font-mono font-bold text-stone-400 tabular-nums pt-0.5 sm:pt-0 shrink-0">
                         {String(rowNum).padStart(3, '0')}
                       </span>
                       {isSolved ? (
-                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0 mt-0.5 sm:mt-0" />
                       ) : (
-                        <span className="w-4 h-4 rounded-full border border-stone-300 shrink-0" />
+                        <span className="w-4 h-4 rounded-full border border-stone-300 shrink-0 mt-0.5 sm:mt-0" />
                       )}
                       <div className="min-w-0">
-                        <p className="font-display text-sm sm:text-base font-bold text-[#111111] group-hover:text-[#FF5A1F] transition-colors truncate">
+                        <p className="font-display text-sm sm:text-base font-bold text-[#111111] group-hover:text-[#FF5A1F] transition-colors leading-snug">
                           {p.title}
                         </p>
                         <p className="text-xs text-stone-500 mt-0.5">{p.topic}</p>
                       </div>
                     </div>
 
-                    <div className="flex items-center gap-3 shrink-0">
+                    <div className="flex items-center justify-between sm:justify-end gap-3 pl-10 sm:pl-0 shrink-0">
                       <Badge tone={levelTone(p.level)}>{p.level}</Badge>
                       <span className="inline-flex items-center gap-1 px-3.5 py-1.5 rounded-full text-xs font-semibold bg-[#111111] group-hover:bg-[#FF5A1F] text-white transition-colors">
                         Solve
